@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="Small acts of help. Stronger neighbourhoods. Connect with people around you through MohallaLink.">
+  <title>MohallaLink — Good things happen nearby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#home"><span class="brand-mark">m</span><span>mohalla<span class="brand-light">link</span></span></a>
+    <div class="nav-links"><a href="#discover">Explore</a><a href="#how">How it works</a></div>
+    <button class="nav-post" id="openPost">+ Post a request</button>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR COMMUNITY, CLOSER</div>
+        <h1>Good things<br>happen <em>nearby.</em></h1>
+        <p class="hero-text">A little help can make someone's whole day. Find people around you who need a hand, or share a skill that could make a difference.</p>
+        <div class="hero-actions"><button class="primary-btn" id="exploreBtn">Find ways to help <span>↗</span></button><button class="text-btn" id="heroPost">I need a hand <span>→</span></button></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>SA</span><span>AK</span><span>HM</span><span>+</span></div><p><strong id="heroPeople">128</strong> neighbours making a difference</p></div>
+      </div>
+      <div class="hero-art">
+        <div class="sun-shape"></div>
+        <div class="art-note note-one"><span class="note-icon green">✳</span><div><strong>Books for everyone</strong><small>2 streets away · Just posted</small></div></div>
+        <div class="art-note note-two"><span class="note-icon peach">♡</span><div><strong>Grocery run needed</strong><small>Neighbourhood support</small></div></div>
+        <div class="art-center"><div class="art-circle"><span>✳</span><b>It takes<br>a village.</b><small>And you're part of it.</small></div></div>
+        <div class="art-caption">SMALL FAVOURS. BIG IMPACT.</div>
+      </div>
+    </section>
+
+    <section class="impact-strip">
+      <div><strong id="totalHelped">246</strong><span>good deeds completed</span></div>
+      <div><strong id="activeRequests">18</strong><span>people looking for help</span></div>
+      <div><strong>7</strong><span>neighbourhoods connected</span></div>
+      <div class="impact-message">A better community starts<br>with <em>one small yes.</em></div>
+    </section>
+
+    <section class="discover section-wrap" id="discover">
+      <div class="section-heading"><div><div class="eyebrow">THE NEIGHBOURHOOD BOARD</div><h2>There's a way to <em>pitch in.</em></h2><p>Find a small way to make a big difference today.</p></div><button class="outline-btn" id="allRequests">View all requests <span>→</span></button></div>
+      <div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="All">All requests <span id="allCount">8</span></button><button class="filter" data-filter="Learning">📚 Learning</button><button class="filter" data-filter="Everyday help">🤝 Everyday help</button><button class="filter" data-filter="Donations">🎁 Donations</button><button class="filter" data-filter="Community">🌱 Community</button></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search requests..."></label></div>
+      <div class="request-grid" id="requestGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>🌼</div><h3>No requests found</h3><p>Try another search or category.</p></div>
+    </section>
+
+    <section class="how-section" id="how"><div class="section-wrap"><div class="eyebrow">IT'S REALLY THAT SIMPLE</div><h2>Three steps. <em>More good.</em></h2><div class="steps"><article><span class="step-number">01</span><div class="step-icon">📝</div><h3>Share what you need</h3><p>Post a small request. Be clear about what would make your day easier.</p></article><article><span class="step-number">02</span><div class="step-icon">🫶</div><h3>Find your people</h3><p>Neighbours browse the board and offer help when they can.</p></article><article><span class="step-number">03</span><div class="step-icon">🌻</div><h3>Make it happen</h3><p>Connect, lend a hand, and make your corner of the world better.</p></article></div></div></section>
+
+    <section class="bottom-cta"><div><div class="eyebrow">YOU DON'T HAVE TO DO SOMETHING BIG</div><h2>Just start <em>somewhere.</em></h2><p>Your time, your skills, your kindness. It all counts.</p></div><button class="primary-btn" id="bottomPost">Post your first request <span>↗</span></button></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">m</span><span>mohalla<span class="brand-light">link</span></span></a><p>Built for neighbours, powered by kindness. 💚</p><span>© 2026 MohallaLink · Community starts here</span></footer>
+
+  <div class="modal-backdrop" id="postModal" hidden><div class="modal"><button class="close-modal" id="closeModal" aria-label="Close">×</button><div class="eyebrow">PUTTING GOOD INTO THE WORLD</div><h2>What do you <em>need?</em></h2><p class="modal-intro">A neighbour might be able to help. Tell them a little about it.</p><form id="requestForm"><label>Your name<input name="name" placeholder="e.g. Ayesha" required maxlength="35"></label><label>What do you need?<input name="title" placeholder="e.g. Need help with a laptop" required maxlength="65"></label><label>Tell us a little more<textarea name="description" placeholder="A few details help the right person find you..." required maxlength="180"></textarea></label><div class="form-row"><label>Category<select name="category" required><option value="Learning">Learning</option><option value="Everyday help">Everyday help</option><option value="Donations">Donations</option><option value="Community">Community</option></select></label><label>Your area<input name="area" placeholder="e.g. Model Town" required maxlength="35"></label></div><label>How urgent is it?<select name="urgency"><option>Whenever possible</option><option>Within a few days</option><option>Urgent</option></select></label><button class="primary-btn submit-btn" type="submit">Share with the community <span>↗</span></button><p class="privacy-note">Demo mode: requests are saved in this browser on this device.</p></form></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
